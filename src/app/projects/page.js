@@ -1,4 +1,7 @@
 import ProjectsPage from "../../components/ProjectsPage";
+import { getLiveFeaturedProjects } from "../../lib/playStore";
+
+export const revalidate = 300;
 
 const siteUrl = "https://muqaddas-portfolio-zeta.vercel.app";
 
@@ -78,14 +81,16 @@ const breadcrumbSchema = {
   ],
 };
 
-export default function Page() {
+export default async function Page() {
+  const liveFeaturedProjects = await getLiveFeaturedProjects();
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <ProjectsPage />
+      <ProjectsPage featuredProjects={liveFeaturedProjects} />
     </>
   );
 }

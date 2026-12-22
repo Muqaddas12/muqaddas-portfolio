@@ -13,22 +13,24 @@
 - **Email**: muqaddasmalik781@gmail.com
 
 ## Flagship Android Applications
-- **SugResults**: Academic result checker and performance tracking Android app. Instant marksheet lookups, SGPA calculator, and PDF exports.
+- **SUG Result: Shobhit University (SugResults)**: Lightweight and easy-to-use academic exam result viewer Android app by MTBYOWN / Muqaddas Malik.
   - Page: https://muqaddas-portfolio-zeta.vercel.app/projects/sugresults
   - Play Store: https://play.google.com/store/apps/details?id=com.mtbyown.sugresults&hl=en_IN
   - Uptodown: https://sugresults.en.uptodown.com/android
 
-- **DropLink**: Smart file sharing and link transfer Android application built with Kotlin.
+- **DropLink (Easy File Sharing)**: Share files quickly and easily between devices with two-way file sharing and transfer progress tracking.
   - Page: https://muqaddas-portfolio-zeta.vercel.app/projects/droplink
+  - Play Store: https://play.google.com/store/apps/details?id=com.muqaddas123.droplink&hl=en_IN
   - Uptodown: https://droplink.en.uptodown.com/android
 
-- **True Scan**: Document scanner app for Android with auto-border detection, color enhancements, and multi-page PDF generation.
+- **TrueScan: PDF Document Scanner**: Scan documents, create PDFs, OCR text & share instantly.
   - Page: https://muqaddas-portfolio-zeta.vercel.app/projects/truescan
   - Play Store: https://play.google.com/store/apps/details?id=com.mmbyown.truescandocumentscanner&hl=en_IN
   - Uptodown: https://truescan-documentsscanner.en.uptodown.com/android
 
-- **Malik Electronic**: Electronics catalog and retail customer support Android app.
+- **malik electronic**: Inverter repair diagrams, circuits, tools, IC pinouts & troubleshooting in one app.
   - Page: https://muqaddas-portfolio-zeta.vercel.app/projects/malikelectronic
+  - Play Store: https://play.google.com/store/apps/details?id=com.muqaddas123.malikelectronic&hl=en_IN
   - GitHub: https://github.com/Muqaddas12/malikelectronic
 
 - **QR Code Scanner**: Zero-latency barcode and QR code reader with history export and QR code generator.

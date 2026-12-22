@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { FaEnvelope, FaGithub, FaLinkedinIn, FaPaperPlane } from "react-icons/fa";
 import { profile } from "./portfolioData";
 
@@ -37,114 +36,128 @@ const Contact = () => {
       setSubmitted(true);
       event.target.reset();
     } catch {
-      setError("Message could not be sent. Please email me directly.");
+      setError("Message could not be sent right now. Please email me directly.");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <section id="contact" className="section-shell pb-24">
+    <section id="contact" className="section-shell pb-20">
       <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-        <motion.div
-          initial={{ opacity: 0, y: 22 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55 }}
-        >
-          <p className="section-kicker">Contact</p>
-          <h2 className="section-title">Have a project, role, or idea?</h2>
-          <p className="mt-5 max-w-xl text-sm leading-7 text-slate-400">
-            Send a short message and I will reply as soon as possible. You can
-            also reach me directly through email, GitHub, or LinkedIn.
+        <div>
+          <p className="section-kicker">Direct Channels</p>
+          <h2 className="text-2xl font-bold tracking-tight text-[#161615] sm:text-3xl">
+            Have a role, project, or interview inquiry?
+          </h2>
+          <p className="mt-4 max-w-[52ch] text-sm leading-relaxed text-[#52524E]">
+            Send a note through the form and I will reply promptly, or reach out
+            directly via email, GitHub, or LinkedIn.
           </p>
 
-          <div className="mt-8 grid gap-3">
+          <div className="mt-7 grid gap-3">
             {contactLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 target={link.href.startsWith("mailto:") ? undefined : "_blank"}
                 rel={link.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-                className="flex items-center gap-4 rounded-lg border border-white/10 bg-white/[0.04] p-4 transition hover:border-cyan-300/35 hover:bg-white/[0.07]"
+                className="flex items-center gap-4 rounded-xl border border-[#E4E0D8] bg-white p-4 transition hover:border-[#161615]"
               >
-                <span className="grid h-10 w-10 place-items-center rounded-lg bg-cyan-300/12 text-cyan-200">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-[#E4E0D8] bg-[#FAF8F5] text-[#C2410C]">
                   {link.icon}
                 </span>
-                <span>
-                  <span className="block text-sm font-semibold text-white">{link.label}</span>
-                  <span className="text-sm text-slate-400">{link.value}</span>
+                <span className="min-w-0">
+                  <span className="block text-sm font-bold text-[#161615]">{link.label}</span>
+                  <span className="block truncate text-sm text-[#52524E]">{link.value}</span>
                 </span>
               </a>
             ))}
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 22 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55, delay: 0.08 }}
-          className="rounded-lg border border-white/10 bg-[#0b1720] p-6 md:p-8"
-        >
+        <div className="rounded-xl border border-[#E4E0D8] bg-white p-6 md:p-8">
           {submitted ? (
-            <div className="rounded-lg border border-emerald-300/25 bg-emerald-300/10 p-5 text-emerald-100">
-              Your message has been sent. Thank you for reaching out.
+            <div
+              role="status"
+              aria-live="polite"
+              className="rounded-lg border border-[#BBF7D0] bg-[#ECFDF5] p-5 text-sm font-medium text-[#166534]"
+            >
+              Your message has been sent. Thank you for reaching out — I will get back to you soon.
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form
+              onSubmit={handleSubmit}
+              aria-labelledby="contact-form-heading"
+              className="space-y-5"
+            >
+              <h3 id="contact-form-heading" className="text-lg font-bold text-[#161615]">
+                Send a message
+              </h3>
+
               <div>
-                <label className="text-sm font-semibold text-slate-200" htmlFor="name">
-                  Name
+                <label className="block text-sm font-semibold text-[#161615]" htmlFor="name">
+                  Name <span className="text-[#C2410C]" aria-hidden="true">*</span>
                 </label>
                 <input
                   id="name"
                   type="text"
                   name="name"
+                  autoComplete="name"
+                  enterKeyHint="next"
                   required
-                  className="mt-2 w-full rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 text-white outline-none transition focus:border-cyan-300/50"
+                  className="mt-1.5 min-h-[48px] w-full rounded-lg border border-[#D8D3C8] bg-[#FAF8F5] px-4 py-2.5 text-base text-[#161615] transition focus:border-[#161615] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="text-sm font-semibold text-slate-200" htmlFor="email">
-                  Email
+                <label className="block text-sm font-semibold text-[#161615]" htmlFor="email">
+                  Email <span className="text-[#C2410C]" aria-hidden="true">*</span>
                 </label>
                 <input
                   id="email"
                   type="email"
                   name="email"
+                  autoComplete="email"
+                  autoCorrect="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  enterKeyHint="next"
                   required
-                  className="mt-2 w-full rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 text-white outline-none transition focus:border-cyan-300/50"
+                  className="mt-1.5 min-h-[48px] w-full rounded-lg border border-[#D8D3C8] bg-[#FAF8F5] px-4 py-2.5 text-base text-[#161615] transition focus:border-[#161615] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="text-sm font-semibold text-slate-200" htmlFor="message">
-                  Message
+                <label className="block text-sm font-semibold text-[#161615]" htmlFor="message">
+                  Message <span className="text-[#C2410C]" aria-hidden="true">*</span>
                 </label>
                 <textarea
                   id="message"
                   name="message"
                   rows="5"
                   required
-                  className="mt-2 w-full resize-none rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 text-white outline-none transition focus:border-cyan-300/50"
+                  className="mt-1.5 w-full rounded-lg border border-[#D8D3C8] bg-[#FAF8F5] px-4 py-3 text-base text-[#161615] transition focus:border-[#161615] focus:bg-white focus:outline-none"
                 />
               </div>
 
-              {error && <p className="text-sm text-red-300">{error}</p>}
+              {error && (
+                <p role="alert" aria-live="assertive" className="text-sm font-medium text-[#DC2626]">
+                  {error}
+                </p>
+              )}
 
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex w-full items-center justify-center gap-3 rounded-lg bg-white px-5 py-3 font-bold text-[#071018] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-lg bg-[#161615] px-5 py-3 text-sm font-semibold text-[#FAF8F5] transition hover:bg-[#C2410C] disabled:cursor-not-allowed disabled:opacity-60"
               >
-                <FaPaperPlane />
+                <FaPaperPlane className="text-xs" />
                 {loading ? "Sending..." : "Send message"}
               </button>
             </form>
           )}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

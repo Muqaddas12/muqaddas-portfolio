@@ -1,272 +1,278 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { useState } from "react";
 import {
   FaAndroid,
   FaArrowLeft,
   FaArrowRight,
-  FaExternalLinkAlt,
   FaGithub,
   FaGlobe,
 } from "react-icons/fa";
 import { additionalProjects, featuredProjects } from "./portfolioData";
 
-/* ─── store badge ─── */
-const StoreBadge = ({ href, label, icon, color }) =>
-  href ? (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition hover:-translate-y-0.5 ${color}`}
-    >
-      {icon}
-      {label}
-    </a>
-  ) : null;
-
-/* ─── full project card ─── */
+/* ─── flagship project card ─── */
 const FullCard = ({ project, index }) => (
   <motion.div
-    initial={{ opacity: 0, y: 15 }}
+    layout
+    initial={{ opacity: 0, y: 16 }}
     whileInView={{ opacity: 1, y: 0 }}
+    exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.16 } }}
     viewport={{ once: true, amount: 0.1 }}
-    transition={{ duration: 0.4, delay: index * 0.05 }}
+    transition={{
+      duration: 0.34,
+      delay: Math.min(index * 0.04, 0.24),
+      ease: "easeOut",
+    }}
+    whileHover={{ y: -4 }}
+    className="h-full"
   >
     <Link
       href={`/projects/${project.slug}`}
-      className="group flex flex-row items-center gap-3 sm:gap-6 rounded-xl sm:rounded-2xl border border-white/10 bg-white/[0.04] p-3.5 sm:p-6 transition hover:border-white/20 hover:bg-white/[0.065] w-full"
+      className="group flex h-full flex-col justify-between rounded-xl border border-[#E4E0D8] bg-white p-5 sm:p-6 transition-colors duration-200 hover:border-[#161615]"
     >
-      {/* Image / Icon */}
-      <div className={`h-16 w-16 sm:h-24 sm:w-24 shrink-0 rounded-xl sm:rounded-2xl bg-gradient-to-br ${project.accent} p-[1.5px] shadow-lg shadow-black/40`}>
-        <div className="flex h-full w-full items-center justify-center rounded-[10px] sm:rounded-[14px] bg-[#0d171f] overflow-hidden p-1.5 sm:p-2.5">
-          <img 
-            src={project.image || "/app-placeholder.svg"} 
-            alt={project.title} 
-            className="h-full w-full object-contain rounded-md sm:rounded-lg transition duration-300 group-hover:scale-105" 
-          />
-        </div>
-      </div>
+      <div>
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E4E0D8] bg-[#FAF8F5] p-2">
+            <img
+              src={project.image || "/app-placeholder.svg"}
+              alt={project.title}
+              className="h-full w-full rounded-md object-contain transition-transform duration-200 group-hover:scale-105"
+            />
+          </div>
 
-      {/* Content */}
-      <div className="flex flex-1 flex-col justify-center min-w-0 pr-2">
-        <div className="flex items-center gap-2 mb-0.5">
-          <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500">
-            {project.category}
-          </span>
-          {project.type === "app" && (
-            <span className="hidden md:inline-flex items-center rounded-full bg-emerald-500/15 px-2 py-0.5 text-[9px] font-bold uppercase tracking-widest text-emerald-300">
-              Android
+          <div className="flex flex-col items-end gap-1.5">
+            {project.type === "app" ? (
+              <span className="inline-flex items-center gap-1 rounded bg-[#ECFDF5] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-[#15803D]">
+                <FaAndroid className="text-[10px]" /> Android
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1 rounded bg-[#F2EFE9] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-[#52524E]">
+                <FaGlobe className="text-[10px]" /> Web
+              </span>
+            )}
+            <span className="font-mono text-xs font-medium text-[#C2410C]">
+              {project.version || "V 1.0.0"}
             </span>
-          )}
+          </div>
         </div>
-        <h3 className="truncate text-base sm:text-2xl font-black text-white leading-snug">
+
+        <p className="mt-4 font-mono text-[11px] uppercase tracking-wider text-[#787772]">
+          {project.category}
+        </p>
+        <h3 className="mt-1 truncate text-lg sm:text-xl font-bold text-[#161615] leading-snug">
           {project.title}
         </h3>
-        <p className="mt-0.5 text-xs sm:text-sm font-semibold text-cyan-400">
-          {project.version || "V 1.0.0"}
+        <p className="mt-2 line-clamp-2 text-xs sm:text-sm leading-relaxed text-[#52524E]">
+          {project.description}
         </p>
-        <p className="hidden sm:block mt-1.5 text-xs text-slate-400 line-clamp-1">
+
+        {project.tech && project.tech.length > 0 && (
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {project.tech.slice(0, 3).map((t) => (
+              <span
+                key={t}
+                className="rounded border border-[#E4E0D8] bg-[#FAF8F5] px-2 py-0.5 font-mono text-[11px] text-[#52524E]"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="mt-5 flex items-center justify-between border-t border-[#EFECE6] pt-3.5">
+        <span className="truncate pr-2 text-xs font-medium text-[#787772]">
+          {project.downloads || "View details"}
+        </span>
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-[#161615] px-3 py-1.5 text-xs font-semibold text-[#FAF8F5] transition group-hover:bg-[#C2410C]">
+          Open
+          <FaArrowRight className="text-[10px] transition-transform group-hover:translate-x-0.5" />
+        </span>
+      </div>
+    </Link>
+  </motion.div>
+);
+
+/* ─── card for additional projects ─── */
+const SmallCard = ({ project, index }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 14 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.1 }}
+    transition={{
+      duration: 0.32,
+      delay: Math.min(index * 0.04, 0.24),
+      ease: "easeOut",
+    }}
+    whileHover={{ y: -4 }}
+    className="h-full"
+  >
+    <Link
+      href={`/projects/${project.slug}`}
+      className="group flex h-full flex-col justify-between rounded-xl border border-[#E4E0D8] bg-white p-4 transition-colors duration-200 hover:border-[#161615]"
+    >
+      <div>
+        <div className="flex items-start justify-between gap-2">
+          <div className="flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#E4E0D8] bg-[#FAF8F5] p-1.5">
+            <img
+              src={project.image || "/app-placeholder.svg"}
+              alt={project.title}
+              className="h-full w-full rounded object-contain transition-transform duration-200 group-hover:scale-105"
+            />
+          </div>
+
+          <span className="rounded bg-[#F2EFE9] px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wide text-[#52524E]">
+            Web
+          </span>
+        </div>
+
+        <h3 className="mt-3.5 truncate text-sm sm:text-base font-bold text-[#161615] leading-snug">
+          {project.title}
+        </h3>
+        <p className="mt-0.5 truncate font-mono text-[10px] uppercase tracking-wide text-[#787772]">
+          {project.category}
+        </p>
+        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#52524E]">
           {project.description}
         </p>
       </div>
 
-      {/* Click to open button */}
-      <div className="shrink-0">
-        <span className="inline-flex items-center gap-1.5 sm:gap-2 rounded-lg sm:rounded-xl bg-white px-3.5 py-2 sm:px-6 sm:py-3 text-xs sm:text-sm font-bold text-[#071018] shadow-lg transition group-hover:-translate-y-0.5">
+      <div className="mt-4 flex items-center justify-between border-t border-[#EFECE6] pt-2.5">
+        <span className="font-mono text-[11px] font-medium text-[#787772]">
+          {project.version || "V 1.0.0"}
+        </span>
+        <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#161615] transition group-hover:text-[#C2410C]">
           Open
-          <FaArrowRight className="text-[10px] sm:text-xs" />
+          <FaArrowRight className="text-[10px] transition-transform group-hover:translate-x-0.5" />
         </span>
       </div>
     </Link>
   </motion.div>
 );
 
-/* ─── small card for additional projects ─── */
-const SmallCard = ({ project, index }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 15 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, amount: 0.1 }}
-    transition={{ duration: 0.4, delay: index * 0.05 }}
-  >
-    <Link
-      href={`/projects/${project.slug}`}
-      className="group flex flex-row items-center gap-3 sm:gap-4 rounded-xl border border-white/10 bg-white/[0.035] p-3 sm:p-5 transition hover:border-white/20 hover:bg-white/[0.06] w-full"
-    >
-      {/* Image / Icon */}
-      <div className={`h-12 w-12 sm:h-16 sm:w-16 shrink-0 rounded-lg sm:rounded-xl bg-gradient-to-br ${project.accent} p-[1.5px]`}>
-        <div className="flex h-full w-full items-center justify-center rounded-[7px] sm:rounded-[10px] bg-[#0d171f] overflow-hidden p-1 sm:p-1.5">
-          <img 
-            src={project.image || "/app-placeholder.svg"} 
-            alt={project.title} 
-            className="h-full w-full object-contain rounded-sm sm:rounded-md opacity-90 transition group-hover:opacity-100 group-hover:scale-105" 
-          />
-        </div>
-      </div>
+const FILTERS = ["All", "Android App", "Live Website"];
 
-      {/* Content */}
-      <div className="flex flex-1 flex-col justify-center min-w-0 pr-2">
-        <h3 className="truncate text-sm sm:text-lg font-bold text-white leading-snug">{project.title}</h3>
-        <p className="mt-0.5 text-[10px] sm:text-xs text-slate-500 uppercase tracking-wider">{project.category}</p>
-      </div>
-
-      {/* Open */}
-      <div className="shrink-0">
-        <span className="inline-flex items-center gap-1 rounded-lg border border-white/10 px-3 py-1.5 sm:px-4 sm:py-2 text-xs font-bold text-white transition group-hover:bg-white group-hover:text-black">
-          Open
-          <FaArrowRight className="text-[9px] hidden sm:inline" />
-        </span>
-      </div>
-    </Link>
-  </motion.div>
-);
-
-/* ─── filter tabs ─── */
-const FILTERS = ["All", "Android App", "Live Website", "Web App"];
-
-const ProjectsPage = () => {
+const ProjectsPage = ({ featuredProjects: propProjects = featuredProjects }) => {
   const [filter, setFilter] = useState("All");
 
-  const allFeatured = featuredProjects.filter((p) => {
+  const allFeatured = propProjects.filter((p) => {
     if (filter === "All") return true;
     if (filter === "Android App") return p.type === "app";
-    if (filter === "Live Website") return p.category === "Live Website";
-    if (filter === "Web App") return p.type === "web" && p.category !== "Live Website";
+    if (filter === "Live Website") return p.type === "web";
     return true;
   });
 
+  const androidAppsCount = propProjects.filter((p) => p.type === "app").length;
+  const liveWebCount = propProjects.filter((p) => p.type === "web").length;
+
   return (
-    <main className="min-h-screen bg-[#071018] text-white">
-      {/* hero-grid background */}
-      <div className="hero-grid fixed inset-0 -z-20 opacity-50" />
-      <div className="fixed inset-x-0 top-0 -z-10 h-[400px] bg-[radial-gradient(circle_at_20%_0%,rgba(45,212,191,0.18),transparent_30%),radial-gradient(circle_at_80%_0%,rgba(139,92,246,0.12),transparent_30%),linear-gradient(180deg,rgba(7,16,24,0),#071018_80%)]" />
-
-      <div className="mx-auto max-w-7xl px-4 pb-24 pt-10 md:px-8 md:pt-14">
-        {/* back link */}
-        <motion.div
-          initial={{ opacity: 0, x: -12 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.4 }}
+    <main className="min-h-screen bg-[#FAF8F5] text-[#161615]">
+      <div className="mx-auto max-w-[76rem] px-5 pb-20 pt-10 md:px-8 md:pt-14">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#52524E] transition hover:text-[#161615]"
         >
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-white"
-          >
-            <FaArrowLeft className="text-xs" />
-            Back to Portfolio
-          </Link>
-        </motion.div>
+          <FaArrowLeft className="text-xs" />
+          Back to Home
+        </Link>
 
-        {/* page header */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.1 }}
-          className="mt-10"
-        >
-          <p className="section-kicker">Complete work</p>
+        <div className="mt-8">
+          <p className="section-kicker">Complete Archive</p>
           <h1 className="section-title">
-            Every app & website I&apos;ve shipped.
+            Every app &amp; website I&apos;ve shipped.
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-8 text-slate-400">
-            From Android apps published on Google Play Store and Uptodown, to live websites
-            serving real users — this is the complete picture of what I build.
+          <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-[#52524E]">
+            From Android apps published on Google Play Store and Uptodown to live
+            websites and internal business systems.
           </p>
-        </motion.div>
+        </div>
 
-        {/* stats strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.22 }}
-          className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4"
-        >
+        {/* Hairline summary strip */}
+        <div className="mt-10 grid grid-cols-2 divide-y divide-[#E4E0D8] border-y border-[#E4E0D8] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
           {[
-            { value: "4", label: "Android Apps" },
-            { value: "2+", label: "Live Websites" },
+            { value: String(androidAppsCount), label: "Android Apps" },
+            { value: `${liveWebCount}+`, label: "Live Websites" },
             { value: "6+", label: "Platforms" },
             { value: "2026", label: "Latest Release" },
           ].map((stat, i) => (
-            <div
-              key={i}
-              className="rounded-xl border border-white/10 bg-white/[0.04] p-4 text-center"
-            >
-              <p className="text-2xl font-black text-white">{stat.value}</p>
-              <p className="mt-0.5 text-xs text-slate-500">{stat.label}</p>
+            <div key={i} className="px-4 py-4 first:pl-0 sm:px-6">
+              <p className="font-mono text-2xl font-bold text-[#161615]">{stat.value}</p>
+              <p className="mt-0.5 text-xs text-[#52524E]">{stat.label}</p>
             </div>
           ))}
-        </motion.div>
+        </div>
 
-        {/* ── FEATURED PROJECTS ── */}
-        <div className="mt-14">
-          <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        {/* ── FLAGSHIP PROJECTS ── */}
+        <section className="mt-14">
+          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="section-kicker">Flagship projects</p>
-              <h2 className="text-2xl font-black text-white sm:text-3xl">
-                Apps & Websites on Live Platforms
+              <p className="section-kicker">Flagship Work</p>
+              <h2 className="text-2xl font-bold tracking-tight text-[#161615] sm:text-3xl">
+                Apps &amp; Live Web Platforms
               </h2>
             </div>
 
-            {/* filter tabs */}
-            <div className="flex flex-wrap gap-2">
+            <search className="flex flex-wrap gap-2" aria-label="Filter flagship projects">
               {FILTERS.map((f) => (
                 <button
                   key={f}
+                  type="button"
+                  aria-pressed={filter === f}
                   onClick={() => setFilter(f)}
-                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                  className={`rounded-md px-3.5 py-1.5 text-xs font-semibold transition ${
                     filter === f
-                      ? "bg-white text-[#071018]"
-                      : "border border-white/10 text-slate-400 hover:border-white/20 hover:text-white"
+                      ? "bg-[#161615] text-[#FAF8F5]"
+                      : "border border-[#E4E0D8] bg-white text-[#52524E] hover:border-[#161615] hover:text-[#161615]"
                   }`}
                 >
                   {f}
                 </button>
               ))}
-            </div>
+            </search>
           </div>
 
-          <div className="flex flex-col gap-4">
-            {allFeatured.map((project, index) => (
-              <FullCard key={project.title} project={project} index={index} />
-            ))}
-          </div>
-        </div>
+          <motion.div
+            layout
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 sm:gap-5"
+          >
+            <AnimatePresence mode="popLayout">
+              {allFeatured.map((project, index) => (
+                <FullCard key={project.slug || project.title} project={project} index={index} />
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        </section>
 
         {/* ── ADDITIONAL PROJECTS ── */}
-        <div className="mt-20">
-          <p className="section-kicker">More work</p>
-          <h2 className="text-2xl font-black text-white sm:text-3xl">
+        <section className="mt-20">
+          <p className="section-kicker">More Work</p>
+          <h2 className="text-2xl font-bold tracking-tight text-[#161615] sm:text-3xl">
             Additional Projects
           </h2>
-          <p className="mt-3 text-sm leading-7 text-slate-400">
-            Web platforms, admin systems, e-commerce, and education tools also built and shipped.
+          <p className="mt-2 max-w-[58ch] text-sm leading-relaxed text-[#52524E]">
+            Web platforms, admin systems, e-commerce storefronts, and education tools.
           </p>
-          <div className="mt-8 flex flex-col gap-4">
+          <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
             {additionalProjects.map((project, index) => (
-              <SmallCard key={project.title} project={project} index={index} />
+              <SmallCard key={project.slug || project.title} project={project} index={index} />
             ))}
           </div>
-        </div>
+        </section>
 
         {/* ── CTA ── */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55 }}
-          className="mt-20 rounded-2xl border border-white/10 bg-[#0b1720] p-8 text-center"
-        >
-          <h3 className="text-2xl font-black text-white">Want to work together?</h3>
-          <p className="mt-3 text-sm text-slate-400">
-            I&apos;m open to full-time roles, freelance projects, and collaborations.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-20 flex flex-col items-start justify-between gap-5 rounded-xl border border-[#E4E0D8] bg-white p-6 sm:flex-row sm:items-center sm:p-8">
+          <div>
+            <h3 className="text-xl font-bold text-[#161615]">Want to work together?</h3>
+            <p className="mt-1 text-sm text-[#52524E]">
+              I&apos;m open to full-time engineering roles, freelance projects, and collaborations.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
             <Link
-              href="/#contact"
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 font-semibold text-[#071018] transition hover:-translate-y-0.5"
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#161615] px-5 py-2.5 text-sm font-semibold text-[#FAF8F5] transition hover:bg-[#C2410C]"
             >
               Get in touch
             </Link>
@@ -274,13 +280,13 @@ const ProjectsPage = () => {
               href="https://github.com/Muqaddas12?tab=repositories"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-6 py-3 font-semibold text-white transition hover:border-cyan-300/30"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#D8D3C8] bg-[#FAF8F5] px-5 py-2.5 text-sm font-semibold text-[#161615] transition hover:border-[#161615]"
             >
               <FaGithub />
               View GitHub
             </a>
           </div>
-        </motion.div>
+        </div>
       </div>
     </main>
   );

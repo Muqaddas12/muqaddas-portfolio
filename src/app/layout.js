@@ -1,14 +1,25 @@
-import { Inter, Roboto_Mono } from "next/font/google";
+import { Instrument_Serif, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import Footer from "../components/Footer";
+import Navbar from "../components/Navbar";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const sans = Plus_Jakarta_Sans({
+  variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const robotoMono = Roboto_Mono({
-  variable: "--font-roboto-mono",
+const serif = Instrument_Serif({
+  variable: "--font-serif",
   subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
+const mono = JetBrains_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 const siteUrl = "https://muqaddas-portfolio-zeta.vercel.app";
@@ -151,6 +162,8 @@ const structuredData = {
     "https://www.linkedin.com/in/muqaddas-malik-a65048229",
     "https://muqaddas-portfolio-zeta.vercel.app",
     "https://play.google.com/store/apps/details?id=com.mtbyown.sugresults&hl=en_IN",
+    "https://play.google.com/store/apps/details?id=com.muqaddas123.malikelectronic&hl=en_IN",
+    "https://play.google.com/store/apps/details?id=com.muqaddas123.droplink&hl=en_IN",
     "https://play.google.com/store/apps/details?id=com.mmbyown.truescandocumentscanner&hl=en_IN",
     "https://sugresults.en.uptodown.com/android",
     "https://droplink.en.uptodown.com/android",
@@ -236,12 +249,14 @@ const structuredData = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" dir="ltr">
-      <body className={`${inter.variable} ${robotoMono.variable} antialiased`}>
+      <body className={`${sans.variable} ${serif.variable} ${mono.variable} min-h-screen bg-[#FAF8F5] text-[#161615] antialiased`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify([structuredData, websiteSchema]) }}
         />
+        <Navbar />
         {children}
+        <Footer />
       </body>
     </html>
   );

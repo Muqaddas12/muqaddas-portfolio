@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { FaArrowRight, FaEnvelope, FaGithub, FaLinkedinIn } from "react-icons/fa";
-import { Link as ScrollLink } from "react-scroll";
 import { profile, stats } from "./portfolioData";
 
 const socialLinks = [
@@ -15,65 +15,65 @@ const Hero = () => {
   return (
     <section
       id="hero"
-      className="relative isolate min-h-screen overflow-hidden px-4 pb-14 pt-24 sm:px-5 md:px-8 md:pb-16 md:pt-36"
+      className="mx-auto max-w-[76rem] px-5 pb-12 pt-10 md:px-8 md:pb-16 md:pt-16"
     >
-      <div className="hero-grid absolute inset-0 -z-20" />
-      <div className="absolute inset-x-0 top-0 -z-10 h-[560px] bg-[radial-gradient(circle_at_20%_20%,rgba(45,212,191,0.22),transparent_32%),radial-gradient(circle_at_76%_12%,rgba(251,191,36,0.15),transparent_28%),linear-gradient(180deg,rgba(7,16,24,0),#071018_88%)]" />
-
-      <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
+      <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
         <motion.div
-          initial={{ opacity: 0, y: 34 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
         >
-          <motion.p
-            initial={{ opacity: 0, x: -18 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.22, duration: 0.55 }}
-            className="mb-5 inline-flex rounded-full border border-cyan-300/25 bg-cyan-300/10 px-4 py-2 text-xs font-medium text-cyan-100 sm:text-sm"
-          >
-            Available for full-stack, mobile, and product-focused web work
-          </motion.p>
+          <div className="mb-5 inline-flex items-center gap-2 rounded-md border border-[#E4E0D8] bg-white px-3 py-1.5 text-xs font-medium text-[#52524E]">
+            <span className="h-2 w-2 rounded-full bg-[#15803D]" aria-hidden="true" />
+            <span>Open for Full-Stack &amp; Android engineering roles</span>
+          </div>
 
-          <h1 className="max-w-4xl text-[2.72rem] font-black leading-[0.98] tracking-normal text-white min-[380px]:text-5xl sm:text-6xl lg:text-7xl">
-            Muqaddas Malik builds{" "}
-            <span className="animated-text-gradient">clean, usable</span>{" "}
-            digital products.
+          <h1 className="max-w-3xl text-[2.35rem] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#161615] sm:text-5xl lg:text-[3.75rem]">
+            Building{" "}
+            <span className="font-serif font-normal italic text-[#C2410C]">
+              dependable
+            </span>{" "}
+            web platforms &amp; Android apps for real users.
           </h1>
 
-          <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:mt-7 sm:text-lg">
-            Full Stack Developer from Meerut, India, focused on React, Next.js,
-            Node.js, Firebase, mobile utilities, and practical interfaces that
-            solve real problems.
+          <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-[#52524E] sm:text-lg">
+            I&apos;m Muqaddas Malik, a Full Stack &amp; Mobile Developer from Meerut,
+            India. I work with React, Next.js, Node.js, Firebase, and Android
+            (React Native &amp; Kotlin) to ship fast, clear software.
           </p>
 
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <ScrollLink
-              to="projects"
-              smooth
-              duration={550}
-              offset={-84}
-              className="group inline-flex cursor-pointer items-center justify-center gap-3 rounded-lg bg-white px-6 py-3 font-semibold text-[#071018] shadow-xl shadow-cyan-500/10 transition hover:-translate-y-1 hover:shadow-cyan-400/20"
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/projects"
+              className="group inline-flex items-center justify-center gap-2.5 rounded-lg bg-[#161615] px-5 py-3 text-sm font-semibold text-[#FAF8F5] transition hover:bg-[#C2410C]"
             >
-              View projects
-              <FaArrowRight className="transition group-hover:translate-x-1" />
-            </ScrollLink>
+              Browse projects
+              <FaArrowRight className="text-xs transition-transform group-hover:translate-x-1" />
+            </Link>
             <a
               href={profile.resume}
-              className="inline-flex items-center justify-center rounded-lg border border-white/15 px-6 py-3 font-semibold text-white transition hover:-translate-y-1 hover:border-white/40 hover:bg-white/10"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-lg border border-[#D8D3C8] bg-white px-5 py-3 text-sm font-semibold text-[#161615] transition hover:border-[#161615]"
             >
               Download resume
             </a>
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center rounded-lg border border-transparent px-4 py-3 text-sm font-semibold text-[#52524E] transition hover:text-[#C2410C]"
+            >
+              Get in touch →
+            </Link>
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-2.5">
             {socialLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.url}
                 target={link.url.startsWith("mailto:") ? undefined : "_blank"}
                 rel={link.url.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-                className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-slate-200 transition hover:border-cyan-300/40 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-md border border-[#E4E0D8] bg-white px-3.5 py-2 text-xs font-semibold text-[#52524E] transition hover:border-[#161615] hover:text-[#161615]"
               >
                 {link.icon}
                 {link.label}
@@ -82,58 +82,41 @@ const Hero = () => {
           </div>
         </motion.div>
 
+        {/* Clean editorial portrait card without floating clutter */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.94, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ delay: 0.15, duration: 0.8, ease: "easeOut" }}
-          className="relative"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1, duration: 0.5, ease: "easeOut" }}
+          className="mx-auto w-full max-w-[390px]"
         >
-          <div className="relative mx-auto max-w-[430px]">
-            <div className="absolute -inset-4 rounded-[2rem] border border-white/10 bg-white/[0.03] shadow-2xl shadow-black/30" />
-            <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -right-2 top-8 z-10 rounded-lg border border-white/12 bg-[#071018]/86 px-4 py-3 text-sm text-white shadow-xl backdrop-blur sm:-right-6"
-            >
-              8.19 CGPA MCA
-            </motion.div>
-            <motion.div
-              animate={{ y: [0, 10, 0] }}
-              transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -left-2 bottom-28 z-10 rounded-lg border border-cyan-200/20 bg-cyan-200/10 px-4 py-3 text-sm text-cyan-100 shadow-xl backdrop-blur sm:-left-7"
-            >
-              26 public repos
-            </motion.div>
-            <div className="relative overflow-hidden rounded-[1.6rem] border border-white/12 bg-[#0d1b25] p-4">
-              <img
-                src={profile.image}
-                alt="Muqaddas Malik portrait"
-                className="aspect-[4/5] w-full rounded-[1.2rem] object-cover object-center"
-              />
-              <div className="absolute bottom-7 left-7 right-7 rounded-lg border border-white/12 bg-[#071018]/82 p-4 backdrop-blur">
-                <p className="text-sm text-slate-300">Currently building</p>
-                <p className="mt-1 font-semibold text-white">
-                  Product websites, admin panels, mobile utilities
-                </p>
+          <figure className="overflow-hidden rounded-xl border border-[#E4E0D8] bg-white p-3 shadow-sm">
+            <img
+              src={profile.image}
+              alt="Muqaddas Malik portrait"
+              className="aspect-[4/4.6] w-full rounded-lg object-cover object-top"
+            />
+            <figcaption className="mt-3 flex items-center justify-between px-1 pb-1 text-xs">
+              <div>
+                <p className="font-bold text-[#161615]">{profile.name}</p>
+                <p className="text-[#787772]">MCA (8.19 CGPA) · Meerut, IN</p>
               </div>
-            </div>
-          </div>
+              <span className="rounded border border-[#E4E0D8] bg-[#FAF8F5] px-2.5 py-1 font-mono text-[11px] font-medium text-[#52524E]">
+                Google Play Dev
+              </span>
+            </figcaption>
+          </figure>
         </motion.div>
       </div>
 
-      <div className="mx-auto mt-16 grid max-w-7xl gap-4 sm:grid-cols-3">
-        {stats.map((stat, index) => (
-          <motion.div
-            key={stat.label}
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.08, duration: 0.55 }}
-            className="rounded-lg border border-white/10 bg-white/[0.04] p-5"
-          >
-            <p className="text-3xl font-black text-white">{stat.value}</p>
-            <p className="mt-1 text-sm text-slate-400">{stat.label}</p>
-          </motion.div>
+      {/* Editorial hairline stats row */}
+      <div className="mt-14 grid grid-cols-1 divide-y divide-[#E4E0D8] border-y border-[#E4E0D8] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        {stats.map((stat) => (
+          <div key={stat.label} className="py-5 sm:px-6 sm:first:pl-0 sm:last:pr-0">
+            <p className="font-mono text-2xl font-bold text-[#161615] sm:text-3xl">
+              {stat.value}
+            </p>
+            <p className="mt-1 text-sm text-[#52524E]">{stat.label}</p>
+          </div>
         ))}
       </div>
     </section>

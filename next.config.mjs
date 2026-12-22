@@ -1,5 +1,10 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+import { PHASE_DEVELOPMENT_SERVER } from "next/constants.js";
+
+/** @type {(phase: string) => import('next').NextConfig} */
+const nextConfig = (phase) => ({
+  // Keep dev server artifacts isolated from production `next build` output
+  distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next-dev" : ".next",
+
   // 10. Do not expose source maps in production
   productionBrowserSourceMaps: false,
 
@@ -15,6 +20,6 @@ const nextConfig = {
 
   // Security and SEO headers
   poweredByHeader: false,
-};
+});
 
 export default nextConfig;

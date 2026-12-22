@@ -1,61 +1,71 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { FaArrowRight } from "react-icons/fa";
-import { Link as ScrollLink } from "react-scroll";
 import { interviewHighlights } from "./portfolioData";
+
+const highlightRoutes = ["/about", "/skills", "/projects", "/education"];
 
 const InterviewFlow = () => {
   return (
     <section className="section-shell">
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.6 }}
-        className="overflow-hidden rounded-lg border border-white/10 bg-[linear-gradient(135deg,rgba(103,232,249,0.10),rgba(255,255,255,0.035)_40%,rgba(251,191,36,0.08))] p-5 sm:p-7 lg:p-8"
-      >
-        <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-center">
+      <div className="rounded-xl border border-[#E4E0D8] bg-white p-6 sm:p-8 lg:p-10">
+        <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
           <div>
-            <p className="section-kicker">For interviewers</p>
-            <h2 className="max-w-xl text-3xl font-black leading-tight text-white sm:text-4xl">
-              A quick path through the portfolio.
+            <p className="section-kicker">For HR &amp; Interviewers</p>
+            <h2 className="text-2xl font-bold tracking-tight text-[#161615] sm:text-3xl">
+              A quick path through my work.
             </h2>
-            <p className="mt-4 text-sm leading-7 text-slate-300">
-              This section is designed to make the review easy: first understand
-              how I think, then check the stack, then inspect projects and code.
+            <p className="mt-3 max-w-[44ch] text-sm leading-relaxed text-[#52524E]">
+              Each section has its own dedicated page so you can jump straight to
+              how I work, the tools I use, live apps on Google Play, or my degree record.
             </p>
-            <ScrollLink
-              to="projects"
-              smooth
-              duration={550}
-              offset={-84}
-              className="group mt-6 inline-flex cursor-pointer items-center gap-3 rounded-lg bg-white px-5 py-3 text-sm font-bold text-[#071018] transition hover:-translate-y-0.5"
+            <Link
+              href="/projects"
+              className="group mt-6 inline-flex items-center gap-2 rounded-lg border border-[#161615] bg-[#161615] px-4 py-2.5 text-xs font-semibold text-[#FAF8F5] transition hover:bg-[#C2410C] hover:border-[#C2410C]"
             >
-              Jump to work
-              <FaArrowRight className="transition group-hover:translate-x-1" />
-            </ScrollLink>
+              Inspect all projects
+              <FaArrowRight className="text-[10px] transition-transform group-hover:translate-x-1" />
+            </Link>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
-            {interviewHighlights.map((item, index) => (
-              <motion.article
-                key={item.title}
-                initial={{ opacity: 0, y: 18, scale: 0.98 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.48, delay: index * 0.06 }}
-                whileHover={{ y: -6 }}
-                className="rounded-lg border border-white/10 bg-[#071018]/70 p-5 shadow-xl shadow-black/10 backdrop-blur"
-              >
-                <span className="text-sm font-black text-cyan-200">{item.label}</span>
-                <h3 className="mt-3 text-base font-bold text-white">{item.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-400">{item.text}</p>
-              </motion.article>
-            ))}
+            {interviewHighlights.map((item, index) => {
+              const targetHref = highlightRoutes[index] || "/projects";
+              return (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.35, delay: index * 0.05 }}
+                >
+                  <Link
+                    href={targetHref}
+                    className="group flex h-full flex-col justify-between rounded-lg border border-[#E4E0D8] bg-[#FAF8F5] p-4 transition hover:border-[#161615] hover:bg-white"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-xs font-semibold text-[#C2410C]">
+                          {item.label}
+                        </span>
+                        <FaArrowRight className="text-[10px] text-[#787772] transition-transform group-hover:translate-x-1 group-hover:text-[#161615]" />
+                      </div>
+                      <h3 className="mt-2.5 text-base font-bold text-[#161615]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#52524E]">
+                        {item.text}
+                      </p>
+                    </div>
+                  </Link>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 };
