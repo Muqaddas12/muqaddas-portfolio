@@ -6,11 +6,15 @@ import {
   FaAndroid,
   FaArrowLeft,
   FaArrowRight,
+  FaCamera,
+  FaDesktop,
   FaDownload,
   FaExternalLinkAlt,
   FaGithub,
   FaGlobe,
   FaHistory,
+  FaMobileAlt,
+  FaRedo,
   FaStar,
   FaTimes,
 } from "react-icons/fa";
@@ -19,6 +23,10 @@ import { additionalProjects, featuredProjects } from "./portfolioData";
 export default function ProjectDetailPage({ project, otherApps: propOtherApps }) {
   const [showOlderVersions, setShowOlderVersions] = useState(false);
   const [selectedImage, setSelectedImage] = useState(null);
+  const [previewDevice, setPreviewDevice] = useState("desktop");
+  const [previewMode, setPreviewMode] = useState("live");
+  const [iframeLoaded, setIframeLoaded] = useState(false);
+  const [iframeKey, setIframeKey] = useState(0);
   const dialogRef = useRef(null);
 
   useEffect(() => {
@@ -93,6 +101,10 @@ export default function ProjectDetailPage({ project, otherApps: propOtherApps })
 
   const otherApps = propOtherApps || featuredProjects.filter((p) => p.slug !== project.slug);
   const otherProjects = additionalProjects.filter((p) => p.slug !== project.slug);
+  const isLiveWebsite = project.type === "web" && Boolean(project.live);
+  const captureUrl = isLiveWebsite
+    ? `https://s.wordpress.com/mshots/v1/${encodeURIComponent(project.live)}?w=1280`
+    : null;
 
   return (
     <main className="min-h-screen bg-[#FAF8F5] text-[#161615]">
@@ -329,37 +341,211 @@ export default function ProjectDetailPage({ project, otherApps: propOtherApps })
           )}
         </section>
 
-        {/* ── 4. SCREENSHOTS GALLERY ── */}
+        {/* ── 4. VISUAL PREVIEW (LIVE WEBSITE OR APP SCREENSHOTS) ── */}
         <section className="mt-10">
-          <div className="mb-4 flex items-end justify-between">
+          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="section-kicker">Screenshots</p>
+              <p className="section-kicker">
+                {isLiveWebsite ? "Live Running Website" : "Screenshots"}
+              </p>
               <h2 className="text-xl font-bold text-[#161615] sm:text-2xl">Visual Preview</h2>
             </div>
-            <span className="text-xs text-[#787772]">Click any image to enlarge</span>
+
+            {isLiveWebsite ? (
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="inline-flex rounded-lg border border-[#E4E0D8] bg-white p-0.5">
+                  <button
+                    type="button"
+                    onClick={() => setPreviewMode("live")}
+                    className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
+                      previewMode === "live"
+                        ? "bg-[#161615] text-[#FAF8F5]"
+                        : "text-[#52524E] hover:text-[#161615]"
+                    }`}
+                  >
+                    <FaGlobe className="text-[10px]" />
+                    Live Preview
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewMode("capture")}
+                    className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
+                      previewMode === "capture"
+                        ? "bg-[#161615] text-[#FAF8F5]"
+                        : "text-[#52524E] hover:text-[#161615]"
+                    }`}
+                  >
+                    <FaCamera className="text-[10px]" />
+                    Capture
+                  </button>
+                </div>
+
+                {previewMode === "live" && (
+                  <div className="hidden sm:inline-flex rounded-lg border border-[#E4E0D8] bg-white p-0.5">
+                    <button
+                      type="button"
+                      onClick={() => setPreviewDevice("desktop")}
+                      aria-label="Desktop preview width"
+                      className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-semibold transition ${
+                        previewDevice === "desktop"
+                          ? "bg-[#EFECE6] text-[#161615]"
+                          : "text-[#787772] hover:text-[#161615]"
+                      }`}
+                    >
+                      <FaDesktop className="text-xs" />
+                      Desktop
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPreviewDevice("mobile")}
+                      aria-label="Mobile preview width"
+                      className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-semibold transition ${
+                        previewDevice === "mobile"
+                          ? "bg-[#EFECE6] text-[#161615]"
+                          : "text-[#787772] hover:text-[#161615]"
+                      }`}
+                    >
+                      <FaMobileAlt className="text-xs" />
+                      Mobile
+                    </button>
+                  </div>
+                )}
+
+                <a
+                  href={project.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D3C8] bg-white px-3 py-1.5 text-xs font-semibold text-[#161615] transition hover:border-[#161615]"
+                >
+                  Open Site
+                  <FaExternalLinkAlt className="text-[10px]" />
+                </a>
+              </div>
+            ) : (
+              <span className="text-xs text-[#787772]">Click any image to enlarge</span>
+            )}
           </div>
 
-          <div className="flex snap-x gap-4 overflow-x-auto pb-3 pt-1">
-            {(project.screenshots && project.screenshots.length > 0
-              ? project.screenshots
-              : [project.image || "/app-placeholder.svg"]
-            ).map((src, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => setSelectedImage(src)}
-                aria-label={`View ${project.title} screenshot ${idx + 1}`}
-                className="shrink-0 snap-start overflow-hidden rounded-xl border border-[#E4E0D8] bg-white p-1.5 transition hover:border-[#161615]"
-              >
-                <img
-                  src={src}
-                  alt={`${project.title} screenshot ${idx + 1}`}
-                  className="h-64 w-auto rounded-lg object-cover sm:h-80"
-                  loading="lazy"
-                />
-              </button>
-            ))}
-          </div>
+          {isLiveWebsite ? (
+            <div className="overflow-hidden rounded-xl border border-[#E4E0D8] bg-white shadow-sm">
+              {/* Browser Window Chrome */}
+              <div className="flex items-center justify-between gap-3 border-b border-[#E4E0D8] bg-[#F4F1EA] px-4 py-2.5">
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#D8D3C8]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#D8D3C8]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#D8D3C8]" />
+                </div>
+
+                <div className="flex min-w-0 flex-1 items-center gap-2 rounded-md border border-[#E4E0D8] bg-white px-3 py-1">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#15803D]" aria-hidden="true" />
+                  <span className="truncate font-mono text-xs text-[#52524E]">
+                    {project.live}
+                  </span>
+                </div>
+
+                {previewMode === "live" && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIframeLoaded(false);
+                      setIframeKey((k) => k + 1);
+                    }}
+                    aria-label="Reload live website preview"
+                    className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#E4E0D8] bg-white text-[#52524E] transition hover:border-[#161615] hover:text-[#161615]"
+                  >
+                    <FaRedo className="text-[10px]" />
+                  </button>
+                )}
+              </div>
+
+              {/* Preview Body */}
+              {previewMode === "live" ? (
+                <div className="relative bg-[#FAF8F5]">
+                  {!iframeLoaded && (
+                    <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-[#FAF8F5]/90 p-6 text-center">
+                      <span className="font-mono text-xs font-semibold text-[#C2410C]">
+                        Loading live preview…
+                      </span>
+                      <span className="text-xs text-[#787772]">{project.live}</span>
+                    </div>
+                  )}
+
+                  <div
+                    className={`mx-auto transition-all duration-300 ${
+                      previewDevice === "mobile"
+                        ? "max-w-[390px] border-x border-[#E4E0D8] bg-white shadow-sm"
+                        : "w-full bg-white"
+                    }`}
+                  >
+                    <iframe
+                      key={iframeKey}
+                      src={project.live}
+                      title={`${project.title} live website preview`}
+                      loading="lazy"
+                      onLoad={() => setIframeLoaded(true)}
+                      className="block h-[500px] w-full border-0 bg-white sm:h-[580px]"
+                      sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                    />
+                  </div>
+                </div>
+              ) : (
+                <div className="bg-[#FAF8F5] p-4">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedImage(captureUrl)}
+                    className="block w-full overflow-hidden rounded-lg border border-[#E4E0D8] bg-white transition hover:border-[#161615]"
+                  >
+                    <img
+                      src={captureUrl}
+                      alt={`${project.title} captured preview`}
+                      className="h-auto max-h-[560px] w-full object-cover object-top"
+                      onError={(e) => {
+                        e.currentTarget.src = project.bannerImage || project.image || "/app-placeholder.svg";
+                      }}
+                    />
+                  </button>
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E4E0D8] bg-[#FAF8F5] px-4 py-2 text-[11px] text-[#787772]">
+                <span>
+                  {previewMode === "live"
+                    ? "Interactive live site preview — scroll or browse directly inside the frame."
+                    : "Captured full-page snapshot — click image to inspect."}
+                </span>
+                <a
+                  href={project.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#C2410C] hover:underline"
+                >
+                  Launch full screen ↗
+                </a>
+              </div>
+            </div>
+          ) : (
+            <div className="flex snap-x gap-4 overflow-x-auto pb-3 pt-1">
+              {(project.screenshots && project.screenshots.length > 0
+                ? project.screenshots
+                : [project.image || "/app-placeholder.svg"]
+              ).map((src, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setSelectedImage(src)}
+                  aria-label={`View ${project.title} screenshot ${idx + 1}`}
+                  className="shrink-0 snap-start overflow-hidden rounded-xl border border-[#E4E0D8] bg-white p-1.5 transition hover:border-[#161615]"
+                >
+                  <img
+                    src={src}
+                    alt={`${project.title} screenshot ${idx + 1}`}
+                    className="h-64 w-auto rounded-lg object-cover sm:h-80"
+                    loading="lazy"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
         </section>
 
         {/* Accessible Native <dialog> Lightbox */}
