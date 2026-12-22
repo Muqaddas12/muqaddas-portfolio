@@ -251,6 +251,40 @@ export const featuredProjects = [
     type: "app",
   },
   {
+    slug: "mtbyown",
+    title: "MTBYOWN",
+    category: "Live Website",
+    version: "V 1.0.0",
+    rating: "4.9",
+    ratingCount: "Live Platform",
+    downloads: "Active Web Platform",
+    size: "Web Platform",
+    image: "https://www.mtbyown.com/fav.png",
+    bannerImage: "https://www.mtbyown.com/images/logo.jpg",
+    description:
+      "Mtbyown provides innovative digital solutions, corporate training, and expert services to help your business grow and succeed.",
+    fullDescription:
+      "MTBYOWN (Empowering Your Business) is the official web platform for digital product engineering, mobile app publishing, corporate training, and custom software services.\n\nIt serves as the central hub connecting businesses and learners with full-stack web solutions, Android utilities published under the MTBYOWN developer brand on Google Play, and tailored technical services.",
+    features: [
+      "Digital product engineering & custom web solutions",
+      "Corporate training & technical upskilling programs",
+      "Central brand hub for MTBYOWN Android apps on Google Play",
+      "Responsive layout with fast global delivery",
+    ],
+    screenshots: [
+      "https://www.mtbyown.com/images/logo.jpg",
+    ],
+    olderVersions: [
+      { version: "V 1.0.0", date: "2026", size: "Cloud Hosted", notes: "Production release of mtbyown.com" },
+    ],
+    tech: ["React", "JavaScript", "Web Platform"],
+    repo: null,
+    live: "https://www.mtbyown.com/",
+    downloadUrl: "https://www.mtbyown.com/",
+    accent: "from-orange-400 to-amber-500",
+    type: "web",
+  },
+  {
     slug: "physio",
     title: "Physio",
     category: "Live Website",

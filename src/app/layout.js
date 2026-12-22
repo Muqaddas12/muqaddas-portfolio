@@ -169,6 +169,7 @@ const structuredData = {
     "https://droplink.en.uptodown.com/android",
     "https://truescan-documentsscanner.en.uptodown.com/android",
     "https://qr-code-scanner-muqaddas.en.uptodown.com/android",
+    "https://www.mtbyown.com/",
     "https://www.abhailephysiotherapy.ie/",
   ],
   hasOfferCatalog: {
@@ -202,6 +203,12 @@ const structuredData = {
         operatingSystem: "Android",
         applicationCategory: "ShoppingApplication",
         url: `${siteUrl}/projects/malikelectronic`,
+      },
+      {
+        "@type": "WebApplication",
+        name: "MTBYOWN",
+        applicationCategory: "BusinessApplication",
+        url: `${siteUrl}/projects/mtbyown`,
       },
       {
         "@type": "WebApplication",

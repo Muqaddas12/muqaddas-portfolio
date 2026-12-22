@@ -38,6 +38,10 @@
   - Uptodown: https://qr-code-scanner-muqaddas.en.uptodown.com/android
 
 ## Live Web Platforms
+- **MTBYOWN**: Digital solutions, corporate training, and product engineering platform powering MTBYOWN apps and web services.
+  - Page: https://muqaddas-portfolio-zeta.vercel.app/projects/mtbyown
+  - Live: https://www.mtbyown.com/
+
 - **Physio**: Physiotherapy clinic portal with online appointment booking and patient care resources.
   - Page: https://muqaddas-portfolio-zeta.vercel.app/projects/physio
   - Live: https://www.abhailephysiotherapy.ie/
